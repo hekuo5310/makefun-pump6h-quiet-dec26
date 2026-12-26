@@ -1,19 +1,21 @@
 // Quiet Accumulation — Pump.fun 6H paper-trading bot.
 // Bounty: u-anhtan7d123-pump-fun-6h-paper-sprint-dec-25-192eb899
 //
-// Yesterday's bots chased the first vertical or the dip. This one
-// waits for a coin that has survived its first minutes without
-// going vertical: born 10 to 60 minutes of slots ago, 3 to 40 SOL
-// of real reserve, ten or more distinct buyers, buy flow at least
-// 55% of volume, and a price between 0.8x and 2x its first trade.
-// That is accumulation, not a launch candle.
+// Rather than chasing a launch candle or buying the first dip,
+// this bot looks for a coin that has lived through its opening
+// minutes without going vertical: 10 to 60 minutes of slots old,
+// 3 to 40 SOL of real reserve, at least ten distinct buyers, buy
+// flow making up at least 55% of volume, and price still between
+// 0.8x and 2x its first trade. That profile reads as steady
+// accumulation rather than a spike.
 //
-// Stake is 0.04 SOL, clipped by the per-batch size cap, one entry
-// per coin ever. Exits: take profit at +90%, stop at -35%, trail
-// out when a +50% peak fades by a quarter, or leave after about
-// 80 minutes, because quiet coins that stay quiet are furniture.
+// Each entry stakes 0.04 SOL, clipped by the per-batch size cap,
+// and a coin is entered at most once ever. Positions exit on
+// +90% take profit, a -35% stop, a trailing fade once a +50%
+// peak slips by a quarter, or after roughly 80 minutes — a quiet
+// coin that stays quiet that long is just furniture.
 //
-// Everything is derived from the feed alone: no clock, no randomness.
+// Every decision derives from the feed alone — no clock, no randomness.
 import { LAMPORTS_PER_SOL, runBot, type OrderInput } from './vendor/makefun-bot.ts';
 
 const STAKE = (LAMPORTS_PER_SOL * 4n) / 100n;  // 0.04 SOL per entry
@@ -73,7 +75,7 @@ await runBot({
     const orders: OrderInput[] = [];
     const capOrders = state.hello.caps.max_orders_per_batch;
 
-    // Exits before entries: profit, stop, trailing fade, time.
+    // Handle exits first: profit target, stop, trailing fade, time.
     for (const [mint, holding] of state.positions) {
       if (exiting.has(mint) || orders.length >= capOrders) continue;
       const curve = state.curves.get(mint);
@@ -102,8 +104,8 @@ await runBot({
       if (!state.positions.has(mint)) { exiting.delete(mint); peakRatio.delete(mint); }
     }
 
-    // Entries: quiet-accumulation candidates ranked by buy flow and
-    // buyer breadth, penalising coins already near the 2x ceiling.
+    // Then entries: rank quiet-accumulation candidates by buy flow
+    // and buyer breadth, docking coins already near the 2x ceiling.
     let slots = state.hello.caps.max_open_positions - state.committedPositionCount();
     let free = state.freeCashLamports();
     const tx = state.txFeeLamports();

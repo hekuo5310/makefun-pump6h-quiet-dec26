@@ -2,7 +2,7 @@
 
 [![make.fun · u-anhtan7d123-pump-fun-6h-paper-sprint-dec-25-192eb899](https://make.fun/badge/u-anhtan7d123-pump-fun-6h-paper-sprint-dec-25-192eb899.svg)](https://make.fun/bounty/u-anhtan7d123-pump-fun-6h-paper-sprint-dec-25-192eb899?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-pump-fun-6h-paper-sprint-dec-25-192eb899)
 
-My entry for the make.fun bounty **Quiet Accumulation** (u-anhtan7d123-pump-fun-6h-paper-sprint-dec-25-192eb899), deadline 2026-12-26 16:25 Asia/Shanghai, $2.01 pool, 10 places paid.
+This repository holds my entry for the make.fun bounty **Quiet Accumulation** (u-anhtan7d123-pump-fun-6h-paper-sprint-dec-25-192eb899), deadline 2026-12-26 16:25 Asia/Shanghai, $2.01 pool, 10 places paid.
 
 > Waits for surviving, non-vertical coins with broad buyer bases and steady buy flow; +90%/-35%/trailing/time exits.
 
