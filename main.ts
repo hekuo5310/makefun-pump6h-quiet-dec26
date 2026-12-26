@@ -13,7 +13,7 @@
 // and a coin is entered at most once ever. Positions exit on
 // +90% take profit, a -35% stop, a trailing fade once a +50%
 // peak slips by a quarter, or after roughly 80 minutes — a quiet
-// coin that stays quiet that long is just furniture.
+// coin that stays quiet that long is really just furniture.
 //
 // Every decision derives from the feed alone — no clock, no randomness.
 import { LAMPORTS_PER_SOL, runBot, type OrderInput } from './vendor/makefun-bot.ts';
